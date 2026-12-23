@@ -23,7 +23,7 @@
     [data-theme="dark"] {
       --bg: #111214;
       --bg-overlay: rgba(8, 10, 14, 0.42);
-      --page-bg: rgba(14, 16, 20, 0.62);
+      --page-bg: rgba(14, 16, 20, 0.68);
       --surface: rgba(24, 27, 34, 0.60);
       --border: rgba(255, 255, 255, 0.14);
       --text: #eef0f3;
@@ -37,7 +37,7 @@
     [data-theme="light"] {
       --bg: #f8f9fa;
       --bg-overlay: rgba(244, 247, 251, 0.42);
-      --page-bg: rgba(255, 255, 255, 0.68);
+      --page-bg: rgba(255, 255, 255, 0.74);
       --surface: rgba(255, 255, 255, 0.62);
       --border: rgba(0, 0, 0, 0.14);
       --text: #111419;
@@ -60,6 +60,7 @@
       font-family: var(--font);
       -webkit-font-smoothing: antialiased;
       line-height: 1.5;
+      overflow-x: clip;
       transition: background-color 0.15s ease, color 0.15s ease;
     }
 
@@ -98,16 +99,46 @@
     .wrap {
       position: relative;
       z-index: 1;
+      isolation: isolate;
       max-width: 820px;
       min-height: 100vh;
       margin: 0 auto;
       padding: 36px 24px 48px;
+    }
+
+    /* Softly feathered tint + blur layer so the sides fade smoothly */
+    .wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0 -120px;
+      z-index: -1;
+      pointer-events: none;
       background: var(--page-bg);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
-      border-left: 1px solid var(--border);
-      border-right: 1px solid var(--border);
-      transition: background-color 0.15s ease, border-color 0.15s ease;
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        rgba(0, 0, 0, 0.35) 7%,
+        rgba(0, 0, 0, 0.85) 13%,
+        black 18%,
+        black 82%,
+        rgba(0, 0, 0, 0.85) 87%,
+        rgba(0, 0, 0, 0.35) 93%,
+        transparent 100%
+      );
+      -webkit-mask-image: linear-gradient(
+        to right,
+        transparent 0%,
+        rgba(0, 0, 0, 0.35) 7%,
+        rgba(0, 0, 0, 0.85) 13%,
+        black 18%,
+        black 82%,
+        rgba(0, 0, 0, 0.85) 87%,
+        rgba(0, 0, 0, 0.35) 93%,
+        transparent 100%
+      );
+      transition: background-color 0.15s ease;
     }
 
     /* Header */
@@ -553,8 +584,12 @@
     @media (max-width: 720px) {
       .wrap {
         padding: 24px 16px 36px;
-        border-left: none;
-        border-right: none;
+      }
+
+      .wrap::before {
+        inset: 0;
+        mask-image: none;
+        -webkit-mask-image: none;
       }
 
       header {
