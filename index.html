@@ -22,12 +22,12 @@
     :root,
     [data-theme="dark"] {
       --bg: #111214;
-      --bg-overlay: rgba(10, 11, 14, 0.62);
-      --page-bg: rgba(17, 18, 20, 0.92);
-      --surface: #1b1d22;
-      --border: #2a2d35;
+      --bg-overlay: rgba(8, 10, 14, 0.42);
+      --page-bg: rgba(14, 16, 20, 0.62);
+      --surface: rgba(24, 27, 34, 0.60);
+      --border: rgba(255, 255, 255, 0.14);
       --text: #eef0f3;
-      --muted: #9198a5;
+      --muted: #b3bac7;
       --accent: #00c8ff;
       --btn-bg: #00c8ff;
       --btn-text: #0b0d10;
@@ -36,13 +36,13 @@
 
     [data-theme="light"] {
       --bg: #f8f9fa;
-      --bg-overlay: rgba(245, 247, 250, 0.65);
-      --page-bg: rgba(255, 255, 255, 0.94);
-      --surface: #eceff2;
-      --border: #d9dee4;
-      --text: #14171c;
-      --muted: #5a6270;
-      --accent: #0082b3;
+      --bg-overlay: rgba(244, 247, 251, 0.42);
+      --page-bg: rgba(255, 255, 255, 0.68);
+      --surface: rgba(255, 255, 255, 0.62);
+      --border: rgba(0, 0, 0, 0.14);
+      --text: #111419;
+      --muted: #424954;
+      --accent: #0077a3;
       --btn-bg: #0095c7;
       --btn-text: #ffffff;
     }
@@ -103,6 +103,8 @@
       margin: 0 auto;
       padding: 36px 24px 48px;
       background: var(--page-bg);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
       border-left: 1px solid var(--border);
       border-right: 1px solid var(--border);
       transition: background-color 0.15s ease, border-color 0.15s ease;
@@ -715,7 +717,6 @@
 
     const GD_CACHE_KEY = "kfrasa_gd_cache_v1";
 
-    // Automatically strips the solid black outer background from youtubelogo.png
     function stripBlackBg(img) {
       const run = () => {
         if (img.dataset.bgStripped) return;
@@ -733,7 +734,6 @@
           ctx.drawImage(img, 0, 0, w, h);
           const im = ctx.getImageData(0, 0, w, h);
           const d = im.data;
-          // Only strip if top-left corner is opaque & dark
           if (d[3] < 200 || d[0] > 45 || d[1] > 45 || d[2] > 45) return;
 
           const total = w * h;
@@ -765,7 +765,6 @@
             tryPush(x, y - 1);
           }
 
-          // Smooth anti-aliased dark edge pixels against the removed background
           for (let y = 0; y < h; y++) {
             for (let x = 0; x < w; x++) {
               const idx = y * w + x;
